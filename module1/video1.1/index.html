@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamHome Real Estate - Bất Động Sản Cao Cấp</title>
+<style>
+  :root{
+    --primary:#1a3c34;
+    --accent:#c9a34e;
+    --accent-dark:#a5822f;
+    --light:#f7f5f0;
+    --gray:#6b7280;
+    --white:#ffffff;
+    --dark:#111827;
+    --radius:12px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color:var(--dark);
+    line-height:1.6;
+    background:var(--white);
+  }
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+  .btn{
+    display:inline-block;
+    padding:14px 32px;
+    border-radius:50px;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    border:none;
+    transition:all .3s ease;
+  }
+  .btn-primary{background:var(--accent);color:var(--white);}
+  .btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,163,78,.4);}
+  .btn-outline{background:transparent;color:var(--white);border:2px solid var(--white);}
+  .btn-outline:hover{background:var(--white);color:var(--primary);}
+  .section-tag{
+    color:var(--accent);
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    margin-bottom:12px;
+    display:block;
+  }
+  .section-title{
+    font-size:36px;
+    font-weight:800;
+    color:var(--primary);
+    margin-bottom:16px;
+  }
+  .section-desc{
+    color:var(--gray);
+    max-width:600px;
+    margin-bottom:48px;
+  }
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+
+  /* HEADER */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:1000;
+    padding:20px 0;
+    transition:all .3s ease;
+  }
+  header.scrolled{
+    background:var(--white);
+    box-shadow:0 2px 20px rgba(0,0,0,.08);
+    padding:14px 0;
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-size:24px;
+    font-weight:800;
+    color:var(--white);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  header.scrolled .logo{color:var(--primary);}
+  .logo span{color:var(--accent);}
+  .nav-links{
+    display:flex;
+    gap:36px;
+    align-items:center;
+  }
+  .nav-links a{
+    color:var(--white);
+    font-weight:500;
+    font-size:15px;
+    transition:color .3s;
+  }
+  header.scrolled .nav-links a{color:var(--dark);}
+  .nav-links a:hover{color:var(--accent);}
+  .menu-toggle{display:none;font-size:28px;background:none;border:none;color:var(--white);cursor:pointer;}
+  header.scrolled .menu-toggle{color:var(--primary);}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:linear-gradient(rgba(17,24,20,.55), rgba(17,24,20,.65)),
+      url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    color:var(--white);
+  }
+  .hero-content{max-width:680px;}
+  .hero-content .section-tag{color:var(--accent);}
+  .hero h1{
+    font-size:56px;
+    font-weight:800;
+    line-height:1.15;
+    margin-bottom:20px;
+  }
+  .hero h1 em{color:var(--accent);font-style:normal;}
+  .hero p{
+    font-size:18px;
+    color:#e5e7eb;
+    margin-bottom:36px;
+    max-width:520px;
+  }
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-stats{
+    display:flex;
+    gap:48px;
+    margin-top:64px;
+    flex-wrap:wrap;
+  }
+  .hero-stats div{}
+  .hero-stats h3{font-size:32px;color:var(--accent);font-weight:800;}
+  .hero-stats p{font-size:14px;color:#d1d5db;margin:0;}
+
+  /* SEARCH BAR */
+  .search-bar{
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:28px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+    margin-top:-60px;
+    position:relative;
+    z-index:10;
+  }
+  .search-field{flex:1;min-width:160px;}
+  .search-field label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    color:var(--gray);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .search-field select, .search-field input{
+    width:100%;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:14px;
+    color:var(--dark);
+  }
+  .search-bar .btn{align-self:flex-end;white-space:nowrap;}
+
+  /* SECTION SPACING */
+  section{padding:100px 0;}
+  .bg-light{background:var(--light);}
+
+  /* FEATURES */
+  .features-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:32px;
+  }
+  .feature-card{
+    background:var(--white);
+    padding:36px 28px;
+    border-radius:var(--radius);
+    box-shadow:0 4px 20px rgba(0,0,0,.06);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .feature-card:hover{transform:translateY(-8px);box-shadow:0 12px 30px rgba(0,0,0,.1);}
+  .feature-icon{
+    width:56px;height:56px;
+    border-radius:14px;
+    background:rgba(201,163,78,.12);
+    color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;
+    margin-bottom:20px;
+  }
+  .feature-card h3{font-size:20px;margin-bottom:10px;color:var(--primary);}
+  .feature-card p{color:var(--gray);font-size:15px;}
+
+  /* PROPERTIES */
+  .properties-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px,1fr));
+    gap:32px;
+  }
+  .property-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+    transition:transform .3s ease;
+  }
+  .property-card:hover{transform:translateY(-6px);}
+  .property-img{position:relative;height:230px;overflow:hidden;}
+  .property-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .property-card:hover .property-img img{transform:scale(1.08);}
+  .property-badge{
+    position:absolute;top:16px;left:16px;
+    background:var(--accent);
+    color:var(--white);
+    padding:6px 14px;
+    border-radius:50px;
+    font-size:12px;
+    font-weight:700;
+  }
+  .property-price{
+    position:absolute;bottom:16px;right:16px;
+    background:var(--white);
+    color:var(--primary);
+    padding:8px 16px;
+    border-radius:8px;
+    font-weight:800;
+    font-size:16px;
+  }
+  .property-body{padding:24px;}
+  .property-body h3{font-size:20px;color:var(--primary);margin-bottom:8px;}
+  .property-loc{color:var(--gray);font-size:14px;margin-bottom:16px;display:flex;align-items:center;gap:6px;}
+  .property-meta{
+    display:flex;
+    gap:20px;
+    padding-top:16px;
+    border-top:1px solid #eee;
+    color:var(--gray);
+    font-size:14px;
+  }
+  .property-meta span{display:flex;align-items:center;gap:6px;}
+
+  /* ABOUT */
+  .about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .about-img{position:relative;}
+  .about-img img{border-radius:var(--radius);}
+  .about-badge{
+    position:absolute;
+    bottom:-30px;left:-30px;
+    background:var(--primary);
+    color:var(--white);
+    padding:28px;
+    border-radius:var(--radius);
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+  }
+  .about-badge h3{color:var(--accent);font-size:36px;}
+  .about-badge p{font-size:14px;margin:0;}
+  .about-list{margin-top:24px;}
+  .about-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:16px;
+    color:var(--gray);
+  }
+  .check{
+    background:var(--accent);
+    color:var(--white);
+    min-width:22px;height:22px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;
+    margin-top:2px;
+  }
+
+  /* STEPS */
+  .steps-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:32px;
+    text-align:center;
+  }
+  .step-num{
+    width:64px;height:64px;
+    border-radius:50%;
+    background:var(--primary);
+    color:var(--accent);
+    font-size:24px;
+    font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 20px;
+  }
+  .step h3{color:var(--primary);margin-bottom:10px;}
+  .step p{color:var(--gray);font-size:14px;}
+
+  /* TESTIMONIALS */
+  .testimonials{background:var(--primary);color:var(--white);}
+  .testimonials .section-title, .testimonials .section-tag{color:var(--white);}
+  .testimonials .section-tag{color:var(--accent);}
+  .testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+    gap:28px;
+  }
+  .testimonial-card{
+    background:rgba(255,255,255,.06);
+    padding:32px;
+    border-radius:var(--radius);
+    border:1px solid rgba(255,255,255,.1);
+  }
+  .testimonial-card p{color:#d1d5db;margin-bottom:24px;font-style:italic;}
+  .testimonial-user{display:flex;align-items:center;gap:14px;}
+  .testimonial-user img{width:48px;height:48px;border-radius:50%;object-fit:cover;}
+  .testimonial-user h4{font-size:15px;margin:0;}
+  .testimonial-user span{font-size:13px;color:var(--accent);}
+  .stars{color:var(--accent);margin-bottom:14px;font-size:14px;}
+
+  /* CTA */
+  .cta{
+    background:linear-gradient(rgba(26,60,52,.9), rgba(26,60,52,.9)),
+      url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1600&q=80') center/cover;
+    color:var(--white);
+    text-align:center;
+    padding:100px 0;
+  }
+  .cta h2{font-size:38px;font-weight:800;margin-bottom:16px;}
+  .cta p{color:#d1d5db;max-width:560px;margin:0 auto 32px;}
+
+  /* CONTACT */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+  }
+  .contact-info li{
+    display:flex;
+    gap:16px;
+    margin-bottom:24px;
+    align-items:flex-start;
+  }
+  .contact-icon{
+    width:48px;height:48px;
+    border-radius:12px;
+    background:rgba(201,163,78,.12);
+    color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+    flex-shrink:0;
+  }
+  .contact-info h4{color:var(--primary);margin-bottom:4px;}
+  .contact-info p{color:var(--gray);font-size:14px;margin:0;}
+  form{display:grid;gap:16px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  form input, form textarea{
+    padding:14px 16px;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+    font-size:14px;
+    font-family:inherit;
+    width:100%;
+  }
+  form textarea{resize:vertical;min-height:120px;}
+  form input:focus, form textarea:focus{outline:2px solid var(--accent);}
+
+  /* FOOTER */
+  footer{background:#0d1f1a;color:#9ca3af;padding:70px 0 24px;}
+  .footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1.3fr;
+    gap:40px;
+    margin-bottom:50px;
+  }
+  .footer-grid h4{color:var(--white);margin-bottom:20px;font-size:16px;}
+  .footer-grid p{font-size:14px;}
+  .footer-grid ul li{margin-bottom:12px;}
+  .footer-grid ul li a{font-size:14px;transition:color .3s;}
+  .footer-grid ul li a:hover{color:var(--accent);}
+  .footer-logo{font-size:22px;font-weight:800;color:var(--white);margin-bottom:16px;display:block;}
+  .footer-logo span{color:var(--accent);}
+  .social{display:flex;gap:12px;margin-top:20px;}
+  .social a{
+    width:38px;height:38px;
+    border-radius:50%;
+    background:rgba(255,255,255,.06);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .3s;
+  }
+  .social a:hover{background:var(--accent);color:var(--white);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.08);
+    padding-top:24px;
+    text-align:center;
+    font-size:13px;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .hero h1{font-size:38px;}
+    .about, .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:768px){
+    .nav-links{
+      position:fixed;
+      top:0;right:-100%;
+      width:70%;
+      height:100vh;
+      background:var(--white);
+      flex-direction:column;
+      justify-content:center;
+      gap:28px;
+      transition:right .3s ease;
+      box-shadow:-10px 0 30px rgba(0,0,0,.1);
+    }
+    .nav-links.open{right:0;}
+    .nav-links a{color:var(--dark) !important;}
+    .menu-toggle{display:block;}
+    .hero-content{max-width:100%;}
+    .search-bar{flex-direction:column;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .about-badge{position:static;margin-top:20px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">Dream<span>Home</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Trang chủ</a></li>
+        <li><a href="#properties">Dự án</a></li>
+        <li><a href="#about">Giới thiệu</a></li>
+        <li><a href="#steps">Quy trình</a></li>
+        <li><a href="#testimonials">Đánh giá</a></li>
+        <li><a href="#contact">Liên hệ</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="padding:12px 26px;">Tư vấn ngay</a>
+      <button class="menu-toggle" id="menuToggle">&#9776;</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <span class="section-tag">Bất động sản cao cấp</span>
+      <h1>Tìm ngôi nhà <em>mơ ước</em> của bạn cùng chúng tôi</h1>
+      <p>Hơn 500 dự án bất động sản chất lượng cao trên toàn quốc. Chúng tôi giúp bạn sở hữu không gian sống lý tưởng với mức giá tốt nhất.</p>
+      <div class="hero-btns">
+        <a href="#properties" class="btn btn-primary">Xem dự án</a>
+        <a href="#contact" class="btn btn-outline">Liên hệ tư vấn</a>
+      </div>
+      <div class="hero-stats">
+        <div><h3>500+</h3><p>Dự án đã bàn giao</p></div>
+        <div><h3>1200+</h3><p>Khách hàng hài lòng</p></div>
+        <div><h3>15+</h3><p>Năm kinh nghiệm</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="search-bar">
+    <div class="search-field">
+      <label>Loại hình</label>
+      <select>
+        <option>Căn hộ chung cư</option>
+        <option>Nhà phố</option>
+        <option>Biệt thự</option>
+        <option>Đất nền</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Khu vực</label>
+      <select>
+        <option>TP. Hồ Chí Minh</option>
+        <option>Hà Nội</option>
+        <option>Đà Nẵng</option>
+        <option>Nha Trang</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Mức giá</label>
+      <select>
+        <option>Dưới 2 tỷ</option>
+        <option>2 - 5 tỷ</option>
+        <option>5 - 10 tỷ</option>
+        <option>Trên 10 tỷ</option>
+      </select>
+    </div>
+    <button class="btn btn-primary">Tìm kiếm</button>
+  </div>
+</div>
+
+<section id="features">
+  <div class="container">
+    <div class="center">
+      <span class="section-tag">Vì sao chọn chúng tôi</span>
+      <h2 class="section-title">Giá trị chúng tôi mang lại</h2>
+      <p class="section-desc center">Đồng hành cùng bạn trong hành trình tìm kiếm và sở hữu bất động sản với dịch vụ chuyên nghiệp, minh bạch.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🏠</div>
+        <h3>Danh mục đa dạng</h3>
+        <p>Hàng trăm dự án căn hộ, biệt thự, đất nền được cập nhật liên tục mỗi ngày.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Giá tốt nhất</h3>
+        <p>Cam kết mức giá cạnh tranh cùng nhiều chính sách ưu đãi hấp dẫn từ chủ đầu tư.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Pháp lý minh bạch</h3>
+        <p>Toàn bộ dự án đều được kiểm duyệt pháp lý rõ ràng, an toàn cho nhà đầu tư.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Tư vấn tận tâm</h3>
+        <p>Đội ngũ chuyên viên giàu kinh nghiệm hỗ trợ 24/7 trong suốt quá trình giao dịch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light" id="properties">
+  <div class="container">
+    <div class="center">
+      <span class="section-tag">Dự án nổi bật</span>
+      <h2 class="section-title">Bất động sản đang được quan tâm</h2>
+      <p class="section-desc center">Khám phá những dự án bất động sản nổi bật với vị trí đắc địa và tiềm năng sinh lời cao.</p>
+    </div>
+    <div class="properties-grid">
+      <div class="property-card">
+        <div class="property-img">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Căn hộ cao cấp">
+          <span class="property-badge">Bán</span>
+          <span class="property-price">4.2 tỷ</span>
+        </div>
+        <div class="property-body">
+          <h3>Sunrise Riverside Apartment</h3>
+          <p class="property-loc">📍 Quận 7, TP. Hồ Chí Minh</p>
+          <div class="property-meta">
+            <span>🛏 3 PN</span>
+            <span>🛁 2 WC</span>
+            <span>📐 85 m²</span>
+          </div>
+        </div>
+      </div>
+      <div class="property-card">
+        <div class="property-img">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" alt="Biệt thự">
+          <span class="property-badge">Bán</span>
+          <span class="property-price">12.5 tỷ</span>
+        </div>
+        <div class="property-body">
+          <h3>Ocean Villas Resort</h3>
+          <p class="property-loc">📍 Nha Trang, Khánh Hòa</p>
+          <div class="property-meta">
+            <span>🛏 5 PN</span>
+            <span>🛁 4 WC</span>
+            <span>📐 320 m²</span>
+          </div>
+        </div>
+      </div>
+      <div class="property-card">
+        <div class="property-img">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=600&q=80" alt="Nhà phố">
+          <span class="property-badge">Cho thuê</span>
+          <span class="property-price">18 tr/tháng</span>
+        </div>
+        <div class="property-body">
+          <h3>Green Town Townhouse</h3>
+          <p class="property-loc">📍 Thủ Đức, TP. Hồ Chí Minh</p>
+          <div class="property-meta">
+            <span>🛏 4 PN</span>
+            <span>🛁 3 WC</span>
+            <span>📐 120 m²</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80" alt="Về chúng tôi">
+        <div class="about-badge">
+          <h3>15+</h3>
+          <p>Năm kinh nghiệm</p>
+        </div>
+      </div>
+      <div>
+        <span class="section-tag">Về chúng tôi</span>
+        <h2 class="section-title">Đối tác tin cậy trong lĩnh vực bất động sản</h2>
+        <p style="color:var(--gray)">DreamHome tự hào là đơn vị môi giới và phát triển bất động sản uy tín, đồng hành cùng hàng nghìn khách hàng tìm được không gian sống và đầu tư lý tưởng suốt hơn 15 năm qua.</p>
+        <ul class="about-list">
+          <li><span class="check">✓</span> Danh mục dự án được thẩm định kỹ lưỡng</li>
+          <li><span class="check">✓</span> Hỗ trợ pháp lý và thủ tục vay vốn trọn gói</li>
+          <li><span class="check">✓</span> Đội ngũ chuyên viên tận tâm, giàu kinh nghiệm</li>
+          <li><span class="check">✓</span> Cam kết minh bạch, không phát sinh chi phí ẩn</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" style="margin-top:16px;">Tìm hiểu thêm</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light" id="steps">
+  <div class="container">
+    <div class="center">
+      <span class="section-tag">Quy trình</span>
+      <h2 class="section-title">Chỉ 4 bước để sở hữu nhà</h2>
+      <p class="section-desc center">Quy trình đơn giản, nhanh chóng giúp bạn dễ dàng tìm và sở hữu bất động sản mong muốn.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Tìm kiếm</h3>
+        <p>Duyệt qua danh mục dự án phù hợp với nhu cầu và ngân sách của bạn.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Tư vấn</h3>
+        <p>Đội ngũ chuyên viên tư vấn chi tiết về sản phẩm và chính sách ưu đãi.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Ký kết</h3>
+        <p>Hoàn tất hợp đồng với đầy đủ pháp lý minh bạch, an toàn.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Bàn giao</h3>
+        <p>Nhận nhà và bắt đầu cuộc sống mới tại không gian mơ ước.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="center">
+      <span class="section-tag">Khách hàng nói gì</span>
+      <h2 class="section-title">Đánh giá từ khách hàng</h2>
+      <p class="section-desc center" style="color:#d1d5db">Những chia sẻ chân thực từ khách hàng đã tin tưởng lựa chọn DreamHome.</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Đội ngũ tư vấn rất nhiệt tình, hỗ trợ tôi từ lúc chọn căn hộ đến khi hoàn tất thủ tục vay ngân hàng. Rất hài lòng!"</p>
+        <div class="testimonial-user">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Khách hàng">
+          <div><h4>Nguyễn Thị Lan</h4><span>Chủ căn hộ Sunrise</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Giá cả hợp lý, pháp lý rõ ràng. Tôi đã giới thiệu DreamHome cho nhiều bạn bè và người thân của mình."</p>
+        <div class="testimonial-user">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Khách hàng">
+          <div><h4>Trần Văn Minh</h4><span>Nhà đầu tư</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Quy trình mua nhà nhanh gọn, minh bạch. Đội ngũ luôn phản hồi nhanh chóng mọi thắc mắc của tôi."</p>
+        <div class="testimonial-user">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Khách hàng">
+          <div><h4>Phạm Thu Hà</h4><span>Chủ biệt thự Ocean</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Sẵn sàng tìm ngôi nhà mơ ước của bạn?</h2>
+    <p>Liên hệ ngay với đội ngũ chuyên viên của chúng tôi để được tư vấn miễn phí và nhận báo giá tốt nhất.</p>
+    <a href="#contact" class="btn btn-primary">Liên hệ tư vấn ngay</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="center">
+      <span class="section-tag">Liên hệ</span>
+      <h2 class="section-title">Kết nối với chúng tôi</h2>
+      <p class="section-desc center">Để lại thông tin, đội ngũ tư vấn sẽ liên hệ với bạn trong thời gian sớm nhất.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <ul>
+          <li>
+            <div class="contact-icon">📍</div>
+            <div><h4>Địa chỉ</h4><p>123 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</p></div>
+          </li>
+          <li>
+            <div class="contact-icon">📞</div>
+            <div><h4>Điện thoại</h4><p>0909 123 456</p></div>
+          </li>
+          <li>
+            <div class="contact-icon">✉️</div>
+            <div><h4>Email</h4><p>contact@dreamhome.vn</p></div>
+          </li>
+          <li>
+            <div class="contact-icon">🕒</div>
+            <div><h4>Giờ làm việc</h4><p>Thứ 2 - Thứ 7: 8:00 - 18:00</p></div>
+          </li>
+        </ul>
+      </div>
+      <form id="contactForm">
+        <div class="form-row">
+          <input type="text" placeholder="Họ và tên" required>
+          <input type="tel" placeholder="Số điện thoại" required>
+        </div>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Lời nhắn của bạn..."></textarea>
+        <button type="submit" class="btn btn-primary">Gửi yêu cầu tư vấn</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="footer-logo">Dream<span>Home</span></a>
+        <p>Đơn vị môi giới và phát triển bất động sản uy tín, mang đến những giải pháp nhà ở và đầu tư tối ưu cho khách hàng.</p>
+        <div class="social">
+          <a href="#">f</a>
+          <a href="#">in</a>
+          <a href="#">yt</a>
+          <a href="#">ig</a>
+        </div>
+      </div>
+      <div>
+        <h4>Liên kết</h4>
+        <ul>
+          <li><a href="#home">Trang chủ</a></li>
+          <li><a href="#properties">Dự án</a></li>
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Loại hình</h4>
+        <ul>
+          <li><a href="#">Căn hộ chung cư</a></li>
+          <li><a href="#">Biệt thự</a></li>
+          <li><a href="#">Nhà phố</a></li>
+          <li><a href="#">Đất nền</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Đăng ký nhận tin</h4>
+        <p style="margin-bottom:16px;">Nhận thông tin dự án mới nhất và ưu đãi hấp dẫn từ chúng tôi.</p>
+        <form style="display:flex;gap:8px;" onsubmit="return false;">
+          <input type="email" placeholder="Email của bạn" style="border-radius:8px;border:none;padding:12px;flex:1;">
+          <button class="btn btn-primary" style="padding:12px 20px;">Gửi</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 DreamHome Real Estate. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Cảm ơn bạn! Chúng tôi sẽ liên hệ lại trong thời gian sớm nhất.');
+    contactForm.reset();
+  });
+</script>
+
+</body>
+</html>
