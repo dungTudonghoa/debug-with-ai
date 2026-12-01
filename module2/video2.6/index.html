@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Video 2.6 - Breakpoint & Debugger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    HƯỚNG DẪN THỰC HÀNH (video 2.6)
+
+    1. Mở file này bằng trình duyệt (double click hoặc kéo vào Chrome).
+    2. Bấm F12 để mở DevTools, chọn tab "Sources".
+    3. Tìm file script.js trong panel bên trái (không còn nằm chung index.html).
+    4. Đặt breakpoint tại dòng `const lineTotal = item.price * item.quantity;`
+       bên trong hàm tinhTienMotSanPham (script.js) bằng cách click vào số dòng.
+    5. Bấm nút "Tính tổng giỏ hàng" trên trang -> chương trình sẽ dừng lại đúng
+       tại breakpoint đó, trước khi dòng này chạy.
+    6. Thực hành:
+       - Mở panel "Scope" để xem item, index, cart đang có giá trị gì.
+       - Hover chuột vào biến "item" ngay trong code để xem tooltip giá trị.
+       - Mở tab "Watch", thêm biểu thức `item.price * item.quantity` để theo dõi.
+       - Gõ thử `item` hoặc `item.price * 2` trực tiếp vào Console lúc đang dừng.
+       - Dùng Step Over (F10) để chạy qua từng dòng trong tinhTienMotSanPham.
+       - Dùng Step Into (F11) tại dòng gọi ghiChuKhuyenMai(item) để nhảy vào bên
+         trong hàm đó.
+       - Dùng Step Out (Shift+F11) để thoát ra khỏi ghiChuKhuyenMai, quay lại
+         tinhTienMotSanPham.
+    7. Thử conditional breakpoint: chuột phải vào số dòng của
+       `const lineTotal = ...`, chọn "Add conditional breakpoint", nhập
+       `item.quantity === undefined`. Bấm lại nút tính tổng -> chương trình chỉ
+       dừng đúng 1 lần, ở sản phẩm "Bàn phím cơ" (sản phẩm gây lỗi NaN),
+       thay vì dừng ở cả 3 sản phẩm.
+  -->
+
+  <div class="card">
+    <h1>🛒 Giỏ hàng</h1>
+    <ul id="cartList"></ul>
+    <button id="calcBtn">Tính tổng giỏ hàng</button>
+    <p id="result"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
