@@ -12,7 +12,7 @@ function processOrder(order) {
   const subtotal = items.reduce((tong, sp) => tong + sp.price * sp.quantity, 0);
 
   // Nếu mã giảm giá không tồn tại trong bảng, coi như không giảm (giảm = 0)
-  const discountAmount = DISCOUNT_TABLE[discountCode] || 0;
+  const discountAmount = DISCOUNT_TABLE[discountCode];
 
   // Không để tổng cuối bị âm nếu số tiền giảm lớn hơn subtotal
   const total = Math.max(subtotal - discountAmount, 0);
